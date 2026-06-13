@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Humara Pandit CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css?v=20260613-1" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">HP</div>
+          <div>
+            <strong>Humara Pandit</strong>
+            <span>Astrology CRM</span>
+          </div>
+        </div>
+        <nav class="nav-list" aria-label="Primary">
+          <button class="active" data-view="dashboard">
+            <span>Dashboard</span>
+            <kbd>1</kbd>
+          </button>
+          <button data-view="clients">
+            <span>Clients</span>
+            <kbd>2</kbd>
+          </button>
+          <button data-view="consultations">
+            <span>Consultations</span>
+            <kbd>3</kbd>
+          </button>
+          <button data-view="training">
+            <span>Training Studio</span>
+            <kbd>4</kbd>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">Enterprise console</span>
+            <h1>Astrology operations, client intelligence, and AI guidance</h1>
+          </div>
+          <div class="top-actions">
+            <label class="search">
+              <span>Search</span>
+              <input id="searchInput" type="search" placeholder="Client, concern, city..." />
+            </label>
+            <button class="icon-button" id="refreshButton" title="Refresh CRM data" aria-label="Refresh CRM data">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.4 6.4M3 12A9 9 0 0 1 18.4 5.6M18 2v5h-5M6 22v-5h5"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Booked Revenue</span>
+              <strong id="metricRevenue">-</strong>
+              <small>Across active consultations</small>
+            </article>
+            <article class="metric">
+              <span>Active Clients</span>
+              <strong id="metricClients">-</strong>
+              <small>Relationship pipeline</small>
+            </article>
+            <article class="metric">
+              <span>Open Tasks</span>
+              <strong id="metricTasks">-</strong>
+              <small>Team follow-ups</small>
+            </article>
+            <article class="metric">
+              <span>Satisfaction</span>
+              <strong id="metricSatisfaction">-</strong>
+              <small>Post-call quality score</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Live pipeline</span>
+                  <h2>Client Command Center</h2>
+                </div>
+                <button class="ghost-button" data-view-jump="clients">Open clients</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Concern</th>
+                      <th>Segment</th>
+                      <th>Status</th>
+                      <th>Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clientRows"></tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Assistant</span>
+                  <h2>AI Consultation Desk</h2>
+                </div>
+              </div>
+              <label class="field">
+                <span>Client</span>
+                <select id="aiClient"></select>
+              </label>
+              <label class="field">
+                <span>Question</span>
+                <textarea id="aiQuestion" rows="4">Prepare a premium consultation plan with next best action.</textarea>
+              </label>
+              <button class="primary-button" id="askAiButton">Generate AI Guidance</button>
+              <div class="ai-output" id="aiOutput">Select a client and generate guidance.</div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="clients">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">New relationship</span>
+                  <h2>Add Client</h2>
+                </div>
+              </div>
+              <form id="clientForm" class="stack-form">
+                <label class="field"><span>Name</span><input name="name" required placeholder="Client name" /></label>
+                <label class="field"><span>Phone</span><input name="phone" required placeholder="+91..." /></label>
+                <label class="field"><span>Email</span><input name="email" type="email" placeholder="client@example.com" /></label>
+                <div class="two-col">
+                  <label class="field"><span>Birth date</span><input name="birthDate" type="date" /></label>
+                  <label class="field"><span>Birth time</span><input name="birthTime" type="time" /></label>
+                </div>
+                <label class="field"><span>Birth place</span><input name="birthPlace" placeholder="City, country" /></label>
+                <label class="field"><span>Primary concern</span><textarea name="concern" rows="3" required placeholder="Marriage, career, health, business..."></textarea></label>
+                <label class="field"><span>Segment</span><select name="segment"><option>Standard</option><option>Premium</option><option>Enterprise</option></select></label>
+                <button class="primary-button" type="submit">Create Client</button>
+              </form>
+            </section>
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Profiles</span>
+                  <h2>Client Directory</h2>
+                </div>
+              </div>
+              <div id="clientCards" class="card-grid"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="consultations">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Schedule</span>
+                  <h2>Book Consultation</h2>
+                </div>
+              </div>
+              <form id="consultationForm" class="stack-form">
+                <label class="field"><span>Client</span><select name="clientId" id="consultClient"></select></label>
+                <label class="field"><span>Service</span><select name="type"><option>Kundli Reading</option><option>Kundli Matching</option><option>Career Reading</option><option>Business Muhurat</option><option>Remedy Planning</option></select></label>
+                <div class="two-col">
+                  <label class="field"><span>Date</span><input name="date" type="date" required /></label>
+                  <label class="field"><span>Time</span><input name="time" type="time" required /></label>
+                </div>
+                <label class="field"><span>Pandit</span><select name="pandit"><option>Acharya Dev</option><option>Acharya Kavya</option><option>Acharya Naman</option></select></label>
+                <label class="field"><span>Fee</span><input name="fee" type="number" min="0" step="100" value="2500" /></label>
+                <label class="field"><span>Notes</span><textarea name="notes" rows="3" placeholder="Preparation notes"></textarea></label>
+                <button class="primary-button" type="submit">Book Slot</button>
+              </form>
+            </section>
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Calendar</span>
+                  <h2>Upcoming Consultations</h2>
+                </div>
+              </div>
+              <div id="consultationList" class="timeline"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="training">
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Self training</span>
+                  <h2>Teach the AI</h2>
+                </div>
+              </div>
+              <form id="trainingForm" class="stack-form">
+                <label class="field"><span>Title</span><input name="title" required placeholder="Policy or knowledge title" /></label>
+                <label class="field"><span>Category</span><input name="category" required placeholder="Remedies, Sales, Brand..." /></label>
+                <label class="field"><span>Knowledge</span><textarea name="content" rows="7" required placeholder="Write the rule, remedy style, pricing guideline, or consultation process..."></textarea></label>
+                <button class="primary-button" type="submit">Add Training</button>
+              </form>
+            </section>
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <span class="eyebrow">Knowledge base</span>
+                  <h2>AI Training Library</h2>
+                </div>
+              </div>
+              <div id="trainingList" class="knowledge-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js?v=20260613-1"></script>
+  </body>
+</html>

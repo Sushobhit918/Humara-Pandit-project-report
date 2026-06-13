@@ -1,0 +1,7 @@
+node_modules/
+.env
+data/store.json
+dist/
+server.out.log
+server.err.log
+.env.example

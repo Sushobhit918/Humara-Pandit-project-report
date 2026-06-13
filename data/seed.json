@@ -1,0 +1,107 @@
+{
+  "clients": [
+    {
+      "id": "CL-1001",
+      "name": "Ananya Sharma",
+      "phone": "+91 98765 43210",
+      "email": "ananya@example.com",
+      "birthDate": "1994-08-22",
+      "birthTime": "06:35",
+      "birthPlace": "Delhi, India",
+      "concern": "Marriage compatibility and family alignment",
+      "segment": "Premium",
+      "status": "Active",
+      "score": 91,
+      "lastContact": "2026-06-10"
+    },
+    {
+      "id": "CL-1002",
+      "name": "Rohan Mehta",
+      "phone": "+91 99887 77665",
+      "email": "rohan@example.com",
+      "birthDate": "1989-01-14",
+      "birthTime": "22:10",
+      "birthPlace": "Mumbai, India",
+      "concern": "Business expansion and partnership timing",
+      "segment": "Enterprise",
+      "status": "Follow-up",
+      "score": 84,
+      "lastContact": "2026-06-08"
+    },
+    {
+      "id": "CL-1003",
+      "name": "Meera Iyer",
+      "phone": "+91 91234 56789",
+      "email": "meera@example.com",
+      "birthDate": "1998-11-03",
+      "birthTime": "14:20",
+      "birthPlace": "Bengaluru, India",
+      "concern": "Career switch and overseas opportunity",
+      "segment": "Standard",
+      "status": "New",
+      "score": 76,
+      "lastContact": "2026-06-11"
+    }
+  ],
+  "consultations": [
+    {
+      "id": "CS-5001",
+      "clientId": "CL-1001",
+      "type": "Kundli Matching",
+      "date": "2026-06-12",
+      "time": "18:00",
+      "pandit": "Acharya Dev",
+      "status": "Confirmed",
+      "fee": 4100,
+      "notes": "Review Guna Milan, Manglik factors, and practical family concerns."
+    },
+    {
+      "id": "CS-5002",
+      "clientId": "CL-1002",
+      "type": "Business Muhurat",
+      "date": "2026-06-13",
+      "time": "11:30",
+      "pandit": "Acharya Kavya",
+      "status": "Proposal",
+      "fee": 7500,
+      "notes": "Client wants auspicious launch windows for a partnership agreement."
+    },
+    {
+      "id": "CS-5003",
+      "clientId": "CL-1003",
+      "type": "Career Reading",
+      "date": "2026-06-14",
+      "time": "16:15",
+      "pandit": "Acharya Dev",
+      "status": "Pending",
+      "fee": 2500,
+      "notes": "Prepare concise next-quarter guidance and follow-up plan."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TK-9001",
+      "title": "Send compatibility report preview",
+      "owner": "Priya",
+      "due": "2026-06-12",
+      "priority": "High",
+      "done": false
+    },
+    {
+      "id": "TK-9002",
+      "title": "Collect birth time confirmation",
+      "owner": "Aman",
+      "due": "2026-06-13",
+      "priority": "Medium",
+      "done": false
+    },
+    {
+      "id": "TK-9003",
+      "title": "Draft remedy kit follow-up",
+      "owner": "Priya",
+      "due": "2026-06-15",
+      "priority": "Low",
+      "done": true
+    }
+  ]
+}
